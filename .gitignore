@@ -1,0 +1,10 @@
+#файлы сборки
+bin/
+obj/
+*.exe
+*.o
+
+#временные файлы Code::Blocks
+*.depend
+*.layout
+*.cbTemp
