@@ -7,13 +7,12 @@ int main()
 {
     string virazhenie;
 
-    while (true)
-    {
+    while (true){
         cout << "vvesti vurazhenie: ";
         if (!getline(cin, virazhenie))
             break;
 
-        if ((virazhenie=="exit")|(virazhenie=="q")) //выход
+        if ((virazhenie=="exit")||(virazhenie=="q")) //выход
             break;
 
         if (virazhenie.empty()) //пропуск пустой строки
