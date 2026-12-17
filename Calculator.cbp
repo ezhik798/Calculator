@@ -35,6 +35,8 @@
 		<Unit filename="calculator.cpp" />
 		<Unit filename="calculator.h" />
 		<Unit filename="main.cpp" />
+		<Unit filename="operacii.cpp" />
+		<Unit filename="operacii.h" />
 		<Extensions />
 	</Project>
 </CodeBlocks_project_file>
