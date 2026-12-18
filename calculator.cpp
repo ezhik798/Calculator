@@ -1,8 +1,26 @@
 #include "calculator.h"
+#include "operacii.h"
 #include <stack>
 #include <cctype>
+#include <stdexcept>
 
 using namespace std;
+
+void poschitat(stack<double>& chisla, stack<char>& operacii){
+    if (chisla.size()<2 || operacii.empty())
+        throw runtime_error("Oshibka v virazhenii");
+
+    double b=chisla.top(); //второе число
+    chisla.pop();
+
+    double a=chisla.top(); //первое число
+    chisla.pop();
+
+    char znak=operacii.top();
+    operacii.pop();
+
+    chisla.push(vypolnit(a,b,znak)); //результат обратно в стек
+}
 
 double vichislit(const string& virazhenie){
     stack<double> chisla; //стек чисел
@@ -24,7 +42,25 @@ double vichislit(const string& virazhenie){
             chisla.push(stod(chislo));
             i--;
         }
+        else if (prioritet(virazhenie[i])>0){
+            char znak=virazhenie[i];
+
+            //выполняем операции с большим или равным приоритетом
+            while (!operacii.empty() && (prioritet(operacii.top())>prioritet(znak) || (prioritet(operacii.top())==prioritet(znak) && znak!='^'))){
+                poschitat(chisla,operacii);
+            }
+
+            operacii.push(znak);
+        }
     }
 
-    return 0;
+    //выполняем оставшиеся операции
+    while (!operacii.empty()){
+        poschitat(chisla,operacii);
+    }
+
+    if (chisla.size()!=1)
+        throw runtime_error("Oshibka v virazhenii");
+
+    return chisla.top();
 }

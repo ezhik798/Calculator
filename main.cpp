@@ -1,24 +1,31 @@
 #include <iostream>
 #include <string>
+#include <stdexcept>
+#include "calculator.h"
 
 using namespace std;
 
-int main()
-{
+int main(){
     string virazhenie;
 
     while (true){
-        cout << "vvesti vurazhenie: ";
+        cout << "vvesti virazhenie: ";
         if (!getline(cin, virazhenie))
             break;
 
-        if ((virazhenie=="exit")||(virazhenie=="q")) //выход
+        if (virazhenie=="exit" || virazhenie=="q") //выход
             break;
 
         if (virazhenie.empty()) //пропуск пустой строки
             continue;
 
-        cout << "vurazhenie: " << virazhenie << endl;
+        try{
+            double rezultat=vichislit(virazhenie);
+            cout << "rezultat: " << rezultat << endl;
+        }
+        catch (const exception& e){
+            cout << "oshibka: " << e.what() << endl;
+        }
     }
 
     return 0;
