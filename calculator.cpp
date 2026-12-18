@@ -42,6 +42,22 @@ double vichislit(const string& virazhenie){
             chisla.push(stod(chislo));
             i--;
         }
+
+        else if (virazhenie[i]=='('){
+            operacii.push('(');
+        }
+        else if (virazhenie[i]==')'){
+            //считаем все до открывающей скобки
+            while (!operacii.empty() && operacii.top()!='('){
+                poschitat(chisla,operacii);
+            }
+
+            if (operacii.empty())
+                throw runtime_error("Net otkrivayushey skobki");
+
+            operacii.pop(); //удаляем открывающую скобку
+        }
+
         else if (prioritet(virazhenie[i])>0){
             char znak=virazhenie[i];
 
@@ -56,6 +72,9 @@ double vichislit(const string& virazhenie){
 
     //выполняем оставшиеся операции
     while (!operacii.empty()){
+        if (operacii.top()=='(')
+            throw runtime_error("Net zakrivayushey skobki");
+
         poschitat(chisla,operacii);
     }
 
