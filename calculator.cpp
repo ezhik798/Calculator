@@ -1,5 +1,6 @@
 #include "calculator.h"
 #include "operacii.h"
+#include "proverka.h"
 #include <stack>
 #include <cctype>
 #include <stdexcept>
@@ -40,10 +41,9 @@ double vichislit(const string& virazhenie){
         if (isspace((unsigned char)znak))
             continue;
 
-        if (isdigit((unsigned char)znak) || znak=='.'){
-            if (!zhduChislo)
-                throw runtime_error("Propushena operaciya");
+        proveritSimvol(znak,zhduChislo);
 
+        if (isdigit((unsigned char)znak) || znak=='.'){
             string chislo;
             //считываем число целиком
             while (i<(int)virazhenie.size() &&
@@ -52,22 +52,14 @@ double vichislit(const string& virazhenie){
                 i++;
             }
 
-            if (chislo=="." || chislo.find('.')!=chislo.rfind('.'))
-                throw runtime_error("Oshibka v chisle");
-
-            chisla.push(stod(chislo));
+            chisla.push(proveritChislo(chislo));
             i--;
             zhduChislo=false;
         }
         else if (znak=='('){
-            if (!zhduChislo)
-                throw runtime_error("Propushena operaciya");
             operacii.push('(');
         }
         else if (znak==')'){
-            if (zhduChislo)
-                throw runtime_error("Oshibka v skobkah");
-
             while (!operacii.empty() && operacii.top()!='('){
                 poschitat(chisla,operacii);
             }
@@ -81,9 +73,6 @@ double vichislit(const string& virazhenie){
             operacii.push('~'); //ждем число или скобку после минуса
         }
         else if (prioritet(znak)>0){
-            if (zhduChislo)
-                throw runtime_error("Propusheno chislo");
-
             while (!operacii.empty() && operacii.top()!='('){
                 char verh=operacii.top();
                 //степень считаем раньше унарного минуса
@@ -101,8 +90,6 @@ double vichislit(const string& virazhenie){
             operacii.push(znak);
             zhduChislo=true;
         }
-        else
-            throw runtime_error("Neizvestniy simvol");
     }
 
     if (zhduChislo)
